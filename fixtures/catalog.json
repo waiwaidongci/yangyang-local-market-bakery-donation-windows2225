@@ -1,0 +1,45 @@
+{
+  "feed": "morning-sheet",
+  "rows": [
+    {
+      "id": "butter-roll",
+      "depot": "courtyard",
+      "packed_at": 1796759100,
+      "pickup_end": 1796763600,
+      "accept_until": 1796767200,
+      "units": 16,
+      "package": "paper-sealed",
+      "split_size": 4
+    },
+    {
+      "id": "country-loaf",
+      "depot": "courtyard",
+      "packed_at": 1796759100,
+      "pickup_end": 1796763600,
+      "accept_until": 1796766400,
+      "units": 16,
+      "package": "paper-sealed",
+      "split_size": 4
+    },
+    {
+      "id": "tea-cake",
+      "depot": "courtyard",
+      "packed_at": 1796759100,
+      "pickup_end": 1796763600,
+      "accept_until": 1796767200,
+      "units": 16,
+      "package": "rigid-box",
+      "split_size": 4
+    },
+    {
+      "id": "bad-lot",
+      "depot": "courtyard",
+      "packed_at": 1796759100,
+      "pickup_end": 1796763600,
+      "accept_until": 1796767200,
+      "units": 15,
+      "package": "paper-sealed",
+      "split_size": 4
+    }
+  ]
+}

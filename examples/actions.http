@@ -1,0 +1,124 @@
+@base = http://127.0.0.1:19910
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+# 1. Expected HTTP 200
+POST {{base}}/v1/actions/stage-bakery-donation-lots
+Content-Type: application/json
+
+{
+  "feed": "morning-sheet",
+  "rows": [
+    {
+      "id": "butter-roll",
+      "depot": "courtyard",
+      "packed_at": 1796759100,
+      "pickup_end": 1796763600,
+      "accept_until": 1796767200,
+      "units": 16,
+      "package": "paper-sealed",
+      "split_size": 4
+    },
+    {
+      "id": "country-loaf",
+      "depot": "courtyard",
+      "packed_at": 1796759100,
+      "pickup_end": 1796763600,
+      "accept_until": 1796766400,
+      "units": 16,
+      "package": "paper-sealed",
+      "split_size": 4
+    },
+    {
+      "id": "tea-cake",
+      "depot": "courtyard",
+      "packed_at": 1796759100,
+      "pickup_end": 1796763600,
+      "accept_until": 1796767200,
+      "units": 16,
+      "package": "rigid-box",
+      "split_size": 4
+    },
+    {
+      "id": "bad-lot",
+      "depot": "courtyard",
+      "packed_at": 1796759100,
+      "pickup_end": 1796763600,
+      "accept_until": 1796767200,
+      "units": 15,
+      "package": "paper-sealed",
+      "split_size": 4
+    }
+  ]
+}
+
+###
+
+# 2. Expected HTTP 200
+POST {{base}}/v1/actions/publish-donation-windows
+Content-Type: application/json
+
+{
+  "feed": "morning-sheet",
+  "expected_version": 0,
+  "reason": "核对过的交班清单"
+}
+
+###
+
+# 3. Expected HTTP 200
+POST {{base}}/v1/actions/measure-donation-lot-splits
+Content-Type: application/json
+
+{
+  "stream": "operator-round",
+  "inventory_version": 1,
+  "revision": 1,
+  "observed_at": 1796760000,
+  "measurements": [
+    {
+      "event": "picked-first",
+      "lot": "butter-roll",
+      "parcel": "north-first",
+      "kind": "picked",
+      "units": 4,
+      "at": 1796759450,
+      "package": "paper-sealed"
+    },
+    {
+      "event": "received-first",
+      "lot": "butter-roll",
+      "parcel": "north-first",
+      "kind": "received",
+      "units": 4,
+      "at": 1796759800,
+      "package": "paper-sealed"
+    }
+  ]
+}
+
+###
+
+# 4. Expected HTTP 200
+POST {{base}}/v1/actions/recommend-bakery-donation-pickup
+Content-Type: application/json
+
+{
+  "request_id": "original-plan",
+  "stream": "operator-round",
+  "depots": [
+    "courtyard"
+  ],
+  "capacity": 20,
+  "minimum": 20,
+  "pickup_from": 1796761200,
+  "pickup_until": 1796763000,
+  "receive_by": 1796765400,
+  "transit_seconds": 500
+}

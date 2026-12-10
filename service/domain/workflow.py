@@ -1,5 +1,5 @@
 """Connect measured operation evidence to incident reports and live decisions."""
-from . import diagnostics, dispatches, inventory, observations
+from . import diagnostics, dispatches, inventory, loading, observations
 from . import bakery_splits as rules
 
 
@@ -8,6 +8,7 @@ def configure(db):
     observations.configure(db)
     diagnostics.configure(db)
     dispatches.configure(db)
+    loading.configure(db)
 
 
 def stage(db, data):
@@ -41,7 +42,11 @@ ACTIONS = {
     "inspect-recommendation": dispatches.inspect,
     "inspect-release": dispatches.receipt_detail,
     "list-releases": dispatches.release_history,
+    "analyze-bay-queue": loading.analyze,
+    "release-bay-handoff": loading.release,
+    "check-bay-arrival": loading.check_in,
+    "inspect-bay-handoff": loading.inspect,
     **getattr(rules, "ACTIONS", {}),
 }
 
-REPLAY_ACTIONS = set()
+REPLAY_ACTIONS = {"release-bay-handoff", "check-bay-arrival"}

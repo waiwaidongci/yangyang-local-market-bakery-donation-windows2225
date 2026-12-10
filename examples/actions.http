@@ -122,3 +122,55 @@ Content-Type: application/json
   "receive_by": 1796765400,
   "transit_seconds": 500
 }
+
+###
+
+# 5. Queue analysis: two trucks, one bay, both can reach 08:00 and 08:01 -> queue_rate 0.5
+POST {{base}}/v1/actions/analyze-bay-queue
+Content-Type: application/json
+
+{
+  "bays": ["bay-1"],
+  "trucks": [
+    {"truck_id": "truck-a", "bays": ["bay-1"], "duration_minutes": 1, "times": [480, 481]},
+    {"truck_id": "truck-b", "bays": ["bay-1"], "duration_minutes": 1, "times": [480, 481]}
+  ]
+}
+
+###
+
+# 6. Sign a handoff slip keeping one minute per truck and lending the wash crew a window
+POST {{base}}/v1/actions/release-bay-handoff
+Content-Type: application/json
+Idempotency-Key: handoff-slip-1
+
+{
+  "slip_id": "slip-1",
+  "bays": ["bay-1", "bay-2"],
+  "trucks": [
+    {"truck_id": "truck-a", "bays": ["bay-1"], "duration_minutes": 2, "times": [480, 481, 482]},
+    {"truck_id": "truck-b", "bays": ["bay-1", "bay-2"], "duration_minutes": 1, "times": [480, 481, 482]}
+  ],
+  "cleaning": {"bay_id": "bay-2", "window_start": 400, "window_end": 600}
+}
+
+###
+
+# 7. A truck reports at one of its signed minutes and is assigned a confirmed bay
+POST {{base}}/v1/actions/check-bay-arrival
+Content-Type: application/json
+Idempotency-Key: arrival-truck-a
+
+{
+  "slip_id": "slip-1",
+  "truck_id": "truck-a",
+  "arrival_minute": 480
+}
+
+###
+
+# 8. Read back the signed choices and confirmed bays by slip number
+POST {{base}}/v1/actions/inspect-bay-handoff
+Content-Type: application/json
+
+{"slip_id": "slip-1"}
